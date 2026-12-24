@@ -394,6 +394,10 @@ HexagonTargetLowering::initializeHVXLowering() {
     setOperationAction(ISD::AND,                BoolV, Legal);
     setOperationAction(ISD::OR,                 BoolV, Legal);
     setOperationAction(ISD::XOR,                BoolV, Legal);
+    if (Subtarget.useHVXFloatingPoint()) {
+      setOperationAction(ISD::SINT_TO_FP,       BoolV, Custom);
+      setOperationAction(ISD::UINT_TO_FP,       BoolV, Custom);
+    }
   }
 
   if (Use64b) {
@@ -2328,6 +2332,16 @@ HexagonTargetLowering::LowerHvxIntToFp(SDValue Op, SelectionDAG &DAG) const {
   MVT ResTy = ty(Op);
   MVT IntTy = ty(Op.getOperand(0)).getVectorElementType();
   MVT FpTy = ResTy.getVectorElementType();
+
+  // There is no instruction that converts a predicate. True is 1.0, or -1.0
+  // when the i1 is read as signed; false is 0.0.
+  if (IntTy == MVT::i1) {
+    const SDLoc &dl(Op);
+    double True = Op.getOpcode() == ISD::SINT_TO_FP ? -1.0 : 1.0;
+    return DAG.getNode(ISD::VSELECT, dl, ResTy, Op.getOperand(0),
+                       DAG.getConstantFP(True, dl, ResTy),
+                       DAG.getConstantFP(0.0, dl, ResTy));
+  }
 
   if (Subtarget.useHVXIEEEFPOps()) {
     // There are only conversions to f16.
