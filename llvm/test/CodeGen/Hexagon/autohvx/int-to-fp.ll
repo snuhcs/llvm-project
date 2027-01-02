@@ -1052,9 +1052,9 @@ define void @s32f16_0(ptr %a0, ptr %a1) #0 {
 ; CHECK-NEXT:     v0.cur = vmem(r0+#1)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v9 = vsplat(r4)
 ; CHECK-NEXT:     v8 = vsplat(r6)
-; CHECK-NEXT:     r4 = #159
+; CHECK-NEXT:     v9 = vsplat(r4)
+; CHECK-NEXT:     r7 = #159
 ; CHECK-NEXT:     v3.uw = vcl0(v4.uw)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
@@ -1063,19 +1063,24 @@ define void @s32f16_0(ptr %a0, ptr %a1) #0 {
 ; CHECK-NEXT:     v3 = vxor(v3,v3)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v26 = vsplat(r4)
-; CHECK-NEXT:     r5 = ##-2147483648
+; CHECK-NEXT:     v23 = vsplat(r7)
+; CHECK-NEXT:     r4 = ##-2147483648
 ; CHECK-NEXT:     v6.w = vadd(v6.w,v2.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v13 = vsplat(r5)
+; CHECK-NEXT:     v13 = vsplat(r4)
 ; CHECK-NEXT:     v4.w = vasl(v4.w,v7.w)
 ; CHECK-NEXT:     q0 = vcmp.gt(v3.w,v1.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v5.w = vasl(v5.w,v6.w)
-; CHECK-NEXT:     v25 = vmux(q0,v13,v3)
+; CHECK-NEXT:     r6 = #23
+; CHECK-NEXT:     r5 = #32767
+; CHECK-NEXT:     v22 = vmux(q0,v13,v3)
 ; CHECK-NEXT:     v10.w = vadd(v4.w,v8.w)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     r4 = ##64512
+; CHECK-NEXT:     v5.w = vasl(v5.w,v6.w)
 ; CHECK-NEXT:     v11 = vand(v4,v9)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
@@ -1085,65 +1090,68 @@ define void @s32f16_0(ptr %a0, ptr %a1) #0 {
 ; CHECK-NEXT:     q1 = vcmp.gt(v4.uw,v10.uw)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v20.uw = vlsr(v10.uw,r3)
+; CHECK-NEXT:     v17.uw = vlsr(v10.uw,r3)
 ; CHECK-NEXT:     q2 = vcmp.eq(v9.w,v3.w)
-; CHECK-NEXT:     v21 = vmux(q3,v3,v2)
+; CHECK-NEXT:     v18 = vmux(q3,v3,v2)
 ; CHECK-NEXT:     q3 = vcmp.gt(v5.uw,v8.uw)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v8.uw = vlsr(v8.uw,r3)
-; CHECK-NEXT:     v9.w = vadd(v20.w,v21.w)
-; CHECK-NEXT:     v23 = vmux(q2,v3,v2)
-; CHECK-NEXT:     v22 = vmux(q1,v2,v3)
+; CHECK-NEXT:     v9.w = vadd(v17.w,v18.w)
+; CHECK-NEXT:     v20 = vmux(q2,v3,v2)
+; CHECK-NEXT:     v19 = vmux(q1,v2,v3)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v12.uw = vlsr(v4.uw,r3)
 ; CHECK-NEXT:     v2 = vmux(q3,v2,v3)
-; CHECK-NEXT:     v24.w = vadd(v8.w,v23.w)
-; CHECK-NEXT:     v7.w = vsub(v22.w,v7.w)
+; CHECK-NEXT:     v21.w = vadd(v8.w,v20.w)
+; CHECK-NEXT:     v7.w = vsub(v19.w,v7.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v5.uw = vlsr(v5.uw,r3)
 ; CHECK-NEXT:     v2.w = vsub(v2.w,v6.w)
-; CHECK-NEXT:     q3 = vcmp.eq(v12.w,v20.w)
-; CHECK-NEXT:     v7.w = vadd(v7.w,v26.w)
+; CHECK-NEXT:     q3 = vcmp.eq(v12.w,v17.w)
+; CHECK-NEXT:     v7.w = vadd(v7.w,v23.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r3 = #23
-; CHECK-NEXT:     v4.uw = vlsr(v20.uw,r2)
+; CHECK-NEXT:     v4.uw = vlsr(v17.uw,r2)
+; CHECK-NEXT:     v2.w = vadd(v2.w,v23.w)
 ; CHECK-NEXT:     q2 = vcmp.eq(v5.w,v8.w)
-; CHECK-NEXT:     v2.w = vadd(v2.w,v26.w)
+; CHECK-NEXT:     q1 = vcmp.eq(v1.w,v3.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
+; CHECK-NEXT:     v29.h = vsplat(r5)
+; CHECK-NEXT:     v30.h = vsplat(r4)
+; CHECK-NEXT:     r3 = #31743
 ; CHECK-NEXT:     v9.uw = vlsr(v9.uw,r2)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v27.uw = vlsr(v24.uw,r2)
+; CHECK-NEXT:     v31.h = vsplat(r3)
+; CHECK-NEXT:     v24.uw = vlsr(v21.uw,r2)
 ; CHECK-NEXT:     v4 = vmux(q3,v9,v4)
 ; CHECK-NEXT:     q3 = vcmp.gt(v3.w,v0.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v28.uw = vlsr(v8.uw,r2)
-; CHECK-NEXT:     v30 = vmux(q3,v13,v3)
-; CHECK-NEXT:     v4 = vor(v25,v4)
-; CHECK-NEXT:     q3 = vcmp.eq(v0.w,v3.w)
+; CHECK-NEXT:     v25.uw = vlsr(v8.uw,r2)
+; CHECK-NEXT:     v27 = vmux(q3,v13,v3)
+; CHECK-NEXT:     v4 = vor(v22,v4)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v29.w = vasl(v7.w,r3)
-; CHECK-NEXT:     v5 = vmux(q2,v27,v28)
-; CHECK-NEXT:     q2 = vcmp.eq(v1.w,v3.w)
+; CHECK-NEXT:     v26.w = vasl(v7.w,r6)
+; CHECK-NEXT:     v5 = vmux(q2,v24,v25)
+; CHECK-NEXT:     q2 = vcmp.eq(v0.w,v3.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v2.w = vasl(v2.w,r3)
-; CHECK-NEXT:     v31 = vor(v30,v5)
-; CHECK-NEXT:     v4 = vor(v4,v29)
+; CHECK-NEXT:     v2.w = vasl(v2.w,r6)
+; CHECK-NEXT:     v28 = vor(v27,v5)
+; CHECK-NEXT:     v4 = vor(v4,v26)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v1 = vor(v31,v2)
-; CHECK-NEXT:     v4 = vmux(q2,v3,v4)
+; CHECK-NEXT:     v1 = vor(v28,v2)
+; CHECK-NEXT:     v4 = vmux(q1,v3,v4)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v0 = vmux(q3,v3,v1)
+; CHECK-NEXT:     v0 = vmux(q2,v3,v1)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v2.qf32 = vadd(v4.sf,v3.sf)
@@ -1156,6 +1164,16 @@ define void @s32f16_0(ptr %a0, ptr %a1) #0 {
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v0.h = vdeal(v0.h)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v1 = vand(v0,v29)
+; CHECK-NEXT:     v2 = vand(v0,v30)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     q3 = vcmp.gt(v1.h,v31.h)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v0 = vmux(q3,v2,v0)
 ; CHECK-NEXT:     jumpr r31
 ; CHECK-NEXT:     vmem(r1+#0) = v0.new
 ; CHECK-NEXT:    }
@@ -1187,62 +1205,70 @@ define void @s32f16_1(ptr %a0, ptr %a1) #0 {
 ; CHECK-NEXT:     v3 = vxor(v3,v3)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r5 = #159
-; CHECK-NEXT:     r4 = ##-2147483648
+; CHECK-NEXT:     r4 = #159
+; CHECK-NEXT:     r7 = ##-2147483648
 ; CHECK-NEXT:     v4.w = vadd(v4.w,v2.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v28 = vsplat(r5)
-; CHECK-NEXT:     v29 = vsplat(r4)
+; CHECK-NEXT:     v23 = vsplat(r4)
+; CHECK-NEXT:     v26 = vsplat(r7)
 ; CHECK-NEXT:     q3 = vcmp.gt(v3.w,v0.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r3 = #23
-; CHECK-NEXT:     v1.w = vasl(v1.w,v4.w)
-; CHECK-NEXT:     v31 = vmux(q3,v29,v3)
+; CHECK-NEXT:     r5 = #32767
+; CHECK-NEXT:     r4 = ##64512
+; CHECK-NEXT:     v28 = vmux(q3,v26,v3)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
+; CHECK-NEXT:     v29.h = vsplat(r5)
+; CHECK-NEXT:     v30.h = vsplat(r4)
+; CHECK-NEXT:     r3 = #31743
+; CHECK-NEXT:     v1.w = vasl(v1.w,v4.w)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v31.h = vsplat(r3)
 ; CHECK-NEXT:     v5.w = vadd(v1.w,v5.w)
 ; CHECK-NEXT:     v6 = vand(v1,v6)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v7.uw = vlsr(v1.uw,r2)
+; CHECK-NEXT:     v1.uw = vlsr(v1.uw,r2)
 ; CHECK-NEXT:     q0 = vcmp.eq(v6.w,v3.w)
 ; CHECK-NEXT:     q1 = vcmp.gt(v1.uw,v5.uw)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     r2 = #64
-; CHECK-NEXT:     v1.uw = vlsr(v5.uw,r2)
-; CHECK-NEXT:     v27 = vmux(q0,v3,v2)
-; CHECK-NEXT:     v2 = vmux(q1,v2,v3)
+; CHECK-NEXT:     v7.uw = vlsr(v5.uw,r2)
+; CHECK-NEXT:     v6 = vmux(q0,v3,v2)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
+; CHECK-NEXT:     v22.w = vadd(v7.w,v6.w)
+; CHECK-NEXT:     q2 = vcmp.eq(v1.w,v7.w)
+; CHECK-NEXT:     v1 = vmux(q1,v2,v3)
+; CHECK-NEXT:     q1 = vcmp.eq(v0.w,v3.w)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v25.uw = vlsr(v7.uw,r6)
 ; CHECK-NEXT:     q3 = vsetq(r2)
-; CHECK-NEXT:     v5.w = vadd(v1.w,v27.w)
-; CHECK-NEXT:     v2.w = vsub(v2.w,v4.w)
-; CHECK-NEXT:     q2 = vcmp.eq(v7.w,v1.w)
+; CHECK-NEXT:     v1.w = vsub(v1.w,v4.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v1.uw = vlsr(v1.uw,r6)
-; CHECK-NEXT:     v2.w = vadd(v2.w,v28.w)
+; CHECK-NEXT:     r6 = #23
+; CHECK-NEXT:     v24.uw = vlsr(v22.uw,r6)
+; CHECK-NEXT:     v1.w = vadd(v1.w,v23.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v30.uw = vlsr(v5.uw,r6)
+; CHECK-NEXT:     v27 = vmux(q2,v24,v25)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v2.w = vasl(v2.w,r3)
-; CHECK-NEXT:     v1 = vmux(q2,v30,v1)
-; CHECK-NEXT:     q2 = vcmp.eq(v0.w,v3.w)
+; CHECK-NEXT:     v1.w = vasl(v1.w,r6)
+; CHECK-NEXT:     v2 = vor(v28,v27)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v1 = vor(v31,v1)
+; CHECK-NEXT:     v1 = vor(v2,v1)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v1.qf32 = vadd(v3.sf,v3.sf)
-; CHECK-NEXT:     v0 = vor(v1,v2)
-; CHECK-NEXT:    }
-; CHECK-NEXT:    {
-; CHECK-NEXT:     v0 = vmux(q2,v3,v0)
+; CHECK-NEXT:     v0 = vmux(q1,v3,v1)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v0.qf32 = vadd(v0.sf,v3.sf)
@@ -1252,6 +1278,16 @@ define void @s32f16_1(ptr %a0, ptr %a1) #0 {
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v0.h = vdeal(v0.h)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v1 = vand(v0,v29)
+; CHECK-NEXT:     v2 = vand(v0,v30)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     q2 = vcmp.gt(v1.h,v31.h)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v0 = vmux(q2,v2,v0)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     jumpr r31
@@ -2379,100 +2415,116 @@ define void @u32f16_0(ptr %a0, ptr %a1) #0 {
 ; CHECK-NEXT:     v0.cur = vmem(r0+#1)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v7 = vsplat(r4)
-; CHECK-NEXT:     v6 = vsplat(r6)
+; CHECK-NEXT:     v5 = vsplat(r6)
+; CHECK-NEXT:     v6 = vsplat(r4)
 ; CHECK-NEXT:     v3.w = vadd(v3.w,v2.w)
 ; CHECK-NEXT:     v4.w = vadd(v4.w,v2.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r4 = #159
-; CHECK-NEXT:     v9 = vxor(v9,v9)
+; CHECK-NEXT:     r7 = #159
+; CHECK-NEXT:     r6 = #23
+; CHECK-NEXT:     r5 = #32767
+; CHECK-NEXT:     v7 = vxor(v7,v7)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v10 = vsplat(r4)
-; CHECK-NEXT:     v5.w = vasl(v1.w,v3.w)
+; CHECK-NEXT:     v12 = vsplat(r7)
+; CHECK-NEXT:     r4 = ##64512
+; CHECK-NEXT:     v8.w = vasl(v1.w,v3.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v8.w = vasl(v0.w,v4.w)
-; CHECK-NEXT:     v11.w = vadd(v5.w,v6.w)
-; CHECK-NEXT:     v13 = vand(v5,v7)
+; CHECK-NEXT:     v29.h = vsplat(r5)
+; CHECK-NEXT:     v11.w = vasl(v0.w,v4.w)
+; CHECK-NEXT:     v9.w = vadd(v8.w,v5.w)
+; CHECK-NEXT:     v10 = vand(v8,v6)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v6.w = vadd(v8.w,v6.w)
-; CHECK-NEXT:     v7 = vand(v8,v7)
-; CHECK-NEXT:     q1 = vcmp.gt(v5.uw,v11.uw)
-; CHECK-NEXT:     q2 = vcmp.eq(v13.w,v9.w)
+; CHECK-NEXT:     v30.h = vsplat(r4)
+; CHECK-NEXT:     v5.w = vadd(v11.w,v5.w)
+; CHECK-NEXT:     v6 = vand(v11,v6)
+; CHECK-NEXT:     q0 = vcmp.eq(v10.w,v7.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v27.uw = vlsr(v11.uw,r3)
-; CHECK-NEXT:     q3 = vcmp.gt(v8.uw,v6.uw)
-; CHECK-NEXT:     q0 = vcmp.eq(v7.w,v9.w)
-; CHECK-NEXT:     v28 = vmux(q2,v9,v2)
+; CHECK-NEXT:     q1 = vcmp.gt(v8.uw,v9.uw)
+; CHECK-NEXT:     q3 = vcmp.gt(v11.uw,v5.uw)
+; CHECK-NEXT:     q2 = vcmp.eq(v6.w,v7.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v6.uw = vlsr(v6.uw,r3)
-; CHECK-NEXT:     v29 = vmux(q1,v2,v9)
-; CHECK-NEXT:     v30 = vmux(q3,v2,v9)
-; CHECK-NEXT:     v2 = vmux(q0,v9,v2)
+; CHECK-NEXT:     v21.uw = vlsr(v9.uw,r3)
+; CHECK-NEXT:     v23 = vmux(q1,v2,v7)
+; CHECK-NEXT:     v22 = vmux(q0,v7,v2)
+; CHECK-NEXT:     v25 = vmux(q2,v7,v2)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v3.w = vsub(v29.w,v3.w)
-; CHECK-NEXT:     v7.w = vadd(v27.w,v28.w)
-; CHECK-NEXT:     v4.w = vsub(v30.w,v4.w)
-; CHECK-NEXT:     v2.w = vadd(v6.w,v2.w)
+; CHECK-NEXT:     v5.uw = vlsr(v5.uw,r3)
+; CHECK-NEXT:     v2 = vmux(q3,v2,v7)
+; CHECK-NEXT:     v3.w = vsub(v23.w,v3.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v12.uw = vlsr(v5.uw,r3)
-; CHECK-NEXT:     v3.w = vadd(v3.w,v10.w)
-; CHECK-NEXT:     v4.w = vadd(v4.w,v10.w)
-; CHECK-NEXT:     q2 = vcmp.eq(v1.w,v9.w)
+; CHECK-NEXT:     v20.uw = vlsr(v8.uw,r3)
+; CHECK-NEXT:     v2.w = vsub(v2.w,v4.w)
+; CHECK-NEXT:     v24.w = vadd(v21.w,v22.w)
+; CHECK-NEXT:     v9.w = vadd(v5.w,v25.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     r3 = #23
-; CHECK-NEXT:     v14.uw = vlsr(v8.uw,r3)
-; CHECK-NEXT:     q3 = vcmp.eq(v12.w,v27.w)
+; CHECK-NEXT:     v11.uw = vlsr(v11.uw,r3)
+; CHECK-NEXT:     v3.w = vadd(v3.w,v12.w)
+; CHECK-NEXT:     v2.w = vadd(v2.w,v12.w)
+; CHECK-NEXT:     q3 = vcmp.eq(v1.w,v7.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v5.uw = vlsr(v27.uw,r2)
-; CHECK-NEXT:     q1 = vcmp.eq(v14.w,v6.w)
+; CHECK-NEXT:     r3 = #31743
+; CHECK-NEXT:     v8.uw = vlsr(v21.uw,r2)
+; CHECK-NEXT:     q1 = vcmp.eq(v20.w,v21.w)
+; CHECK-NEXT:     q2 = vcmp.eq(v11.w,v5.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v7.uw = vlsr(v7.uw,r2)
+; CHECK-NEXT:     v31.h = vsplat(r3)
+; CHECK-NEXT:     v26.uw = vlsr(v24.uw,r2)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v2.uw = vlsr(v2.uw,r2)
-; CHECK-NEXT:     v5 = vmux(q3,v7,v5)
-; CHECK-NEXT:     q3 = vcmp.eq(v0.w,v9.w)
+; CHECK-NEXT:     v27.uw = vlsr(v9.uw,r2)
+; CHECK-NEXT:     v4 = vmux(q1,v26,v8)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v6.uw = vlsr(v6.uw,r2)
+; CHECK-NEXT:     v5.uw = vlsr(v5.uw,r2)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v3.w = vasl(v3.w,r3)
-; CHECK-NEXT:     v31 = vmux(q1,v2,v6)
+; CHECK-NEXT:     v3.w = vasl(v3.w,r6)
+; CHECK-NEXT:     v28 = vmux(q2,v27,v5)
+; CHECK-NEXT:     q2 = vcmp.eq(v0.w,v7.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v2.w = vasl(v4.w,r3)
-; CHECK-NEXT:     v3 = vor(v5,v3)
+; CHECK-NEXT:     v2.w = vasl(v2.w,r6)
+; CHECK-NEXT:     v3 = vor(v4,v3)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v1 = vor(v31,v2)
-; CHECK-NEXT:     v3 = vmux(q2,v9,v3)
+; CHECK-NEXT:     v1 = vor(v28,v2)
+; CHECK-NEXT:     v3 = vmux(q3,v7,v3)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v0 = vmux(q3,v9,v1)
+; CHECK-NEXT:     v0 = vmux(q2,v7,v1)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v2.qf32 = vadd(v3.sf,v9.sf)
+; CHECK-NEXT:     v2.qf32 = vadd(v3.sf,v7.sf)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v3.qf32 = vadd(v0.sf,v9.sf)
+; CHECK-NEXT:     v3.qf32 = vadd(v0.sf,v7.sf)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v0.hf = v3:2.qf32
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v0.h = vdeal(v0.h)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v1 = vand(v0,v29)
+; CHECK-NEXT:     v2 = vand(v0,v30)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     q3 = vcmp.gt(v1.h,v31.h)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v0 = vmux(q3,v2,v0)
 ; CHECK-NEXT:     jumpr r31
 ; CHECK-NEXT:     vmem(r1+#0) = v0.new
 ; CHECK-NEXT:    }
@@ -2493,72 +2545,88 @@ define void @u32f16_1(ptr %a0, ptr %a1) #0 {
 ; CHECK-NEXT:     v0.cur = vmem(r0+#0)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v3 = vsplat(r2)
-; CHECK-NEXT:     v5 = vsplat(r3)
-; CHECK-NEXT:     r6 = #255
-; CHECK-NEXT:     v2 = vxor(v2,v2)
+; CHECK-NEXT:     v2 = vsplat(r2)
+; CHECK-NEXT:     r5 = #255
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v4 = vsplat(r6)
-; CHECK-NEXT:     r5 = #8
-; CHECK-NEXT:     r4 = #159
-; CHECK-NEXT:     v1.w = vadd(v1.w,v3.w)
+; CHECK-NEXT:     v3 = vsplat(r5)
+; CHECK-NEXT:     r4 = #8
+; CHECK-NEXT:     v6 = vxor(v6,v6)
+; CHECK-NEXT:     v1.w = vadd(v1.w,v2.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v7 = vsplat(r4)
-; CHECK-NEXT:     r3 = #23
-; CHECK-NEXT:     q2 = vcmp.eq(v0.w,v2.w)
+; CHECK-NEXT:     v4 = vsplat(r3)
+; CHECK-NEXT:     r7 = #159
+; CHECK-NEXT:     r6 = #23
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v6.w = vasl(v0.w,v1.w)
+; CHECK-NEXT:     v27 = vsplat(r7)
+; CHECK-NEXT:     r5 = #32767
+; CHECK-NEXT:     r3 = #31743
+; CHECK-NEXT:     v5.w = vasl(v0.w,v1.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v4.w = vadd(v6.w,v4.w)
-; CHECK-NEXT:     v5 = vand(v6,v5)
+; CHECK-NEXT:     v29.h = vsplat(r5)
+; CHECK-NEXT:     v31.h = vsplat(r3)
+; CHECK-NEXT:     v3.w = vadd(v5.w,v3.w)
+; CHECK-NEXT:     v4 = vand(v5,v4)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v6.uw = vlsr(v6.uw,r5)
-; CHECK-NEXT:     q0 = vcmp.eq(v5.w,v2.w)
-; CHECK-NEXT:     q1 = vcmp.gt(v6.uw,v4.uw)
+; CHECK-NEXT:     v5.uw = vlsr(v5.uw,r4)
+; CHECK-NEXT:     q0 = vcmp.eq(v4.w,v6.w)
+; CHECK-NEXT:     q1 = vcmp.gt(v5.uw,v3.uw)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v4.uw = vlsr(v4.uw,r5)
-; CHECK-NEXT:     v5 = vmux(q0,v2,v3)
-; CHECK-NEXT:     v3 = vmux(q1,v3,v2)
+; CHECK-NEXT:     v3.uw = vlsr(v3.uw,r4)
+; CHECK-NEXT:     v4 = vmux(q0,v6,v2)
+; CHECK-NEXT:     v2 = vmux(q1,v2,v6)
+; CHECK-NEXT:     q1 = vcmp.eq(v0.w,v6.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v1.w = vsub(v3.w,v1.w)
-; CHECK-NEXT:     v30.w = vadd(v4.w,v5.w)
-; CHECK-NEXT:     q1 = vcmp.eq(v6.w,v4.w)
+; CHECK-NEXT:     v1.w = vsub(v2.w,v1.w)
+; CHECK-NEXT:     v4.w = vadd(v3.w,v4.w)
+; CHECK-NEXT:     q3 = vcmp.eq(v5.w,v3.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v31.uw = vlsr(v4.uw,r2)
-; CHECK-NEXT:     v1.w = vadd(v1.w,v7.w)
+; CHECK-NEXT:     r4 = ##64512
+; CHECK-NEXT:     v3.uw = vlsr(v3.uw,r2)
+; CHECK-NEXT:     v1.w = vadd(v1.w,v27.w)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
+; CHECK-NEXT:     v30.h = vsplat(r4)
 ; CHECK-NEXT:     r2 = #64
-; CHECK-NEXT:     v3.uw = vlsr(v30.uw,r2)
+; CHECK-NEXT:     v28.uw = vlsr(v4.uw,r2)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v1.w = vasl(v1.w,r3)
+; CHECK-NEXT:     v1.w = vasl(v1.w,r6)
 ; CHECK-NEXT:     q3 = vsetq(r2)
-; CHECK-NEXT:     v3 = vmux(q1,v3,v31)
+; CHECK-NEXT:     v2 = vmux(q3,v28,v3)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v1.qf32 = vadd(v2.sf,v2.sf)
-; CHECK-NEXT:     v0 = vor(v3,v1)
+; CHECK-NEXT:     v1 = vor(v2,v1)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v0 = vmux(q2,v2,v0)
+; CHECK-NEXT:     v1.qf32 = vadd(v6.sf,v6.sf)
+; CHECK-NEXT:     v0 = vmux(q1,v6,v1)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
-; CHECK-NEXT:     v0.qf32 = vadd(v0.sf,v2.sf)
+; CHECK-NEXT:     v0.qf32 = vadd(v0.sf,v6.sf)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v0.hf = v1:0.qf32
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     v0.h = vdeal(v0.h)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v1 = vand(v0,v29)
+; CHECK-NEXT:     v2 = vand(v0,v30)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     q2 = vcmp.gt(v1.h,v31.h)
+; CHECK-NEXT:    }
+; CHECK-NEXT:    {
+; CHECK-NEXT:     v0 = vmux(q2,v2,v0)
 ; CHECK-NEXT:    }
 ; CHECK-NEXT:    {
 ; CHECK-NEXT:     jumpr r31

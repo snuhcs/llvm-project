@@ -193,6 +193,11 @@ HexagonTargetLowering::initializeHVXLowering() {
     if (Subtarget.useHVXQFloatOps()) {
       setOperationAction(ISD::FP_EXTEND, MVT::v64f32, Custom);
       setOperationAction(ISD::FP_ROUND,  MVT::v64f16, Legal);
+      if (Subtarget.qfloatOverflowIsNaN()) {
+        for (MVT T : FloatV)
+          setOperationAction({ISD::FADD, ISD::FSUB, ISD::FMUL}, T, Custom);
+        setOperationAction(ISD::FP_ROUND, MVT::v64f16, Custom);
+      }
     } else if (Subtarget.useHVXIEEEFPOps()) {
       setOperationAction(ISD::FP_EXTEND, MVT::v64f32, Legal);
       setOperationAction(ISD::FP_ROUND,  MVT::v64f16, Legal);
@@ -2310,6 +2315,75 @@ SDValue HexagonTargetLowering::LowerHvxFpExtend(SDValue Op,
   return ShuffVec;
 }
 
+// The qfloat sequences of HexagonPatternsHVX.td, followed by a correction
+// for HVX before v79. There the conversion from qfloat keeps the exponent
+// and significand of a result past the IEEE range, which reads as a NaN.
+// Replace every such result with the infinity of the same sign:
+//   f16: (bits & 0x7FFF)     > 0x7BFF     ? bits & 0xFC00     : bits
+//   f32: (bits & 0x7FFFFFFF) > 0x7F7FFFFF ? bits & 0xFF800000 : bits
+// This holds for finite operands. An infinite or NaN operand is not handled.
+SDValue HexagonTargetLowering::LowerHvxQFloatOp(SDValue Op,
+                                                SelectionDAG &DAG) const {
+  assert(Subtarget.qfloatOverflowIsNaN());
+  unsigned Opc = Op.getOpcode();
+  MVT VecTy = ty(Op);
+  const SDLoc &dl(Op);
+  bool IsF16 = VecTy == MVT::v64f16;
+  assert(IsF16 || VecTy == MVT::v32f32);
+  MVT IntTy = IsF16 ? MVT::v64i16 : MVT::v32i32;
+
+  SDValue A = Op.getOperand(0);
+  SDValue R;
+  if (Opc == ISD::FP_ROUND) {
+    if (ty(A) != MVT::v64f32)
+      return Op;
+    VectorPair P = opSplit(A, dl, DAG);
+    SDValue Zero = getInstr(Hexagon::V6_vd0, dl, MVT::v32f32, {}, DAG);
+    SDValue Lo =
+        getInstr(Hexagon::V6_vadd_sf, dl, MVT::v32f32, {P.first, Zero}, DAG);
+    SDValue Hi =
+        getInstr(Hexagon::V6_vadd_sf, dl, MVT::v32f32, {P.second, Zero}, DAG);
+    SDValue Q = getInstr(Hexagon::V6_vcombine, dl, MVT::v64f32, {Hi, Lo}, DAG);
+    SDValue H = getInstr(Hexagon::V6_vconv_hf_qf32, dl, VecTy, {Q}, DAG);
+    R = getInstr(Hexagon::V6_vdealh, dl, IntTy, {H}, DAG);
+  } else {
+    SDValue B = Op.getOperand(1);
+    if (IsF16 && Opc == ISD::FMUL) {
+      SDValue Q =
+          getInstr(Hexagon::V6_vmpy_qf32_hf, dl, MVT::v64f32, {A, B}, DAG);
+      R = getInstr(Hexagon::V6_vconv_hf_qf32, dl, IntTy, {Q}, DAG);
+    } else {
+      unsigned Arith;
+      if (Opc == ISD::FADD)
+        Arith = IsF16 ? Hexagon::V6_vadd_hf : Hexagon::V6_vadd_sf;
+      else if (Opc == ISD::FSUB)
+        Arith = IsF16 ? Hexagon::V6_vsub_hf : Hexagon::V6_vsub_sf;
+      else
+        Arith = Hexagon::V6_vmpy_qf32_sf;
+      unsigned Conv =
+          IsF16 ? Hexagon::V6_vconv_hf_qf16 : Hexagon::V6_vconv_sf_qf32;
+      SDValue Q = getInstr(Arith, dl, VecTy, {A, B}, DAG);
+      R = getInstr(Conv, dl, IntTy, {Q}, DAG);
+    }
+  }
+
+  if (!Op->getFlags().hasNoInfs()) {
+    unsigned Width = IsF16 ? 16 : 32;
+    auto Splat = [&](uint64_t C) {
+      return DAG.getConstant(APInt(Width, C), dl, IntTy);
+    };
+    SDValue Abs = DAG.getNode(ISD::AND, dl, IntTy, R,
+                              Splat(IsF16 ? 0x7FFF : 0x7FFFFFFF));
+    SDValue Over =
+        DAG.getSetCC(dl, IsF16 ? MVT::v64i1 : MVT::v32i1, Abs,
+                     Splat(IsF16 ? 0x7BFF : 0x7F7FFFFF), ISD::SETGT);
+    SDValue Inf =
+        DAG.getNode(ISD::AND, dl, IntTy, R, Splat(IsF16 ? 0xFC00 : 0xFF800000));
+    R = DAG.getNode(ISD::VSELECT, dl, IntTy, Over, Inf, R);
+  }
+  return DAG.getNode(ISD::BITCAST, dl, VecTy, R);
+}
+
 SDValue
 HexagonTargetLowering::LowerHvxFpToInt(SDValue Op, SelectionDAG &DAG) const {
   // Catch invalid conversion ops (just in case).
@@ -3289,6 +3363,10 @@ HexagonTargetLowering::LowerHvxOperation(SDValue Op, SelectionDAG &DAG) const {
     // Unaligned loads will be handled by the default lowering.
     case ISD::LOAD:                    return SDValue();
     case ISD::FP_EXTEND:               return LowerHvxFpExtend(Op, DAG);
+    case ISD::FADD:
+    case ISD::FSUB:
+    case ISD::FMUL:
+    case ISD::FP_ROUND:                return LowerHvxQFloatOp(Op, DAG);
     case ISD::FP_TO_SINT:
     case ISD::FP_TO_UINT:              return LowerHvxFpToInt(Op, DAG);
     case ISD::SINT_TO_FP:

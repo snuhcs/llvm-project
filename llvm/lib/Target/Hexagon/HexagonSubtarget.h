@@ -246,6 +246,11 @@ public:
   bool useHVXQFloatOps() const {
     return UseHVXQFloatOps && HexagonHVXVersion >= Hexagon::ArchEnum::V68;
   }
+  // Before v79, qfloat has no infinity: a result past the IEEE range comes
+  // back from the conversion to IEEE as a NaN encoding.
+  bool qfloatOverflowIsNaN() const {
+    return useHVXQFloatOps() && !useHVXV79Ops();
+  }
   bool useHVXFloatingPoint() const { return UseHVXFloatingPoint; }
   bool useHMXOps() const { return UseHMXOps && useHVXOps(); }
   bool useHVXOps() const {
